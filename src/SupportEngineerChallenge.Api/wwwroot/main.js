@@ -56,7 +56,7 @@ async function addTask() {
 
   const body = { userId, title };
 
-  const includeHeader = Math.random() > 0.35;
+  const includeHeader = 1;
 
   const headers = { "Content-Type": "application/json" };
   if (includeHeader) {
