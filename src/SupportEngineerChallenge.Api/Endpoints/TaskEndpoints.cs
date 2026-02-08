@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SupportEngineerChallenge.Api.Data;
 using SupportEngineerChallenge.Api.Models;
@@ -26,7 +27,11 @@ public static class TaskEndpoints
         group.MapPost("", async (HttpContext ctx, CreateTaskRequest req, AppDbContext db) =>
         {
             var clientTimestamp = ctx.Request.Headers["X-Client-Timestamp"].ToString();
-            var createdAt = DateTime.Parse(clientTimestamp);
+            var createdAt = DateTime.Now;
+            if (clientTimestamp != "")
+            {
+                createdAt = DateTime.Parse(clientTimestamp);
+            }
 
             if (string.IsNullOrWhiteSpace(req.UserId) || string.IsNullOrWhiteSpace(req.Title))
                 return Results.BadRequest(new { message = "userId and title are required" });
